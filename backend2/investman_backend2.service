@@ -1,0 +1,14 @@
+[Unit]
+Description=Investman backend2 Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/jeff/builds/investmanweb/backend2
+ExecStart=/home/jeff/builds/investmanweb/backend2/run.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+
