@@ -62,13 +62,14 @@ function useHoldings(accountName: string | null) {
   }, [accountName]);
 
   const holdingsState = useAsyncData<HoldingItem[]>(loader, [], [loader]);
+  const { setData, setError } = holdingsState;
 
   useEffect(() => {
     if (!accountName) {
-      holdingsState.setData([]);
-      holdingsState.setError(null);
+      setData([]);
+      setError(null);
     }
-  }, [accountName, holdingsState]);
+  }, [accountName, setData, setError]);
 
   return holdingsState;
 }
