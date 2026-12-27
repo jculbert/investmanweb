@@ -1,0 +1,29 @@
+<div class="notes-list">
+  @if (loading) { <div>Loading notes...</div> }
+  @else if (error) { <div>{{ error }}</div> }
+  @else if (selected) {
+    @if (current) {
+      <button class="notes-back-btn" (click)="back()">← Back</button>
+      <div class="notes-details">
+        <div class="notes-details-header"><h3>{{ current.id === 0 ? 'New Note' : 'Note: ' + current.id }}</h3><div class="notes-details-actions"><button class="notes-delete-btn" (click)="remove()" [disabled]="saving || current.id === 0">{{ saving ? 'Deleting...' : 'Delete' }}</button><button class="notes-save-btn" [class.active]="hasChanges" [class.disabled]="!hasChanges" (click)="save()" [disabled]="!hasChanges || saving">{{ saving ? 'Saving...' : 'Save' }}</button></div></div>
+        @if (saveError) { <div class="notes-error">{{ saveError }}</div> }
+        <div class="notes-details-grid">
+          <div class="notes-detail-row"><label class="notes-detail-label">Date:</label><input class="notes-detail-input" [value]="current.date" (input)="setField('date', $event)" /></div>
+          <div class="notes-detail-row"><label class="notes-detail-label">Account:</label><select class="notes-detail-input" [value]="current.account" (change)="setField('account', $event)"><option value="">Select account</option>@for (name of accountNames; track name) { <option [value]="name">{{ name }}</option> }</select></div>
+          <div class="notes-detail-row"><label class="notes-detail-label">Symbol 1:</label><select class="notes-detail-input" [value]="current.symbol1 ?? ''" (change)="setField('symbol1', $event)"><option value="">Select symbol</option>@for (name of symbolNames; track name) { <option [value]="name">{{ name }}</option> }</select></div>
+          <div class="notes-detail-row"><label class="notes-detail-label">Symbol 2:</label><select class="notes-detail-input" [value]="current.symbol2 ?? ''" (change)="setField('symbol2', $event)"><option value="">Select symbol</option>@for (name of symbolNames; track name) { <option [value]="name">{{ name }}</option> }</select></div>
+          <div class="notes-detail-row"><label class="notes-detail-label">Review Result:</label><input class="notes-detail-input" [value]="current.review_result ?? ''" (input)="setField('review_result', $event)" /></div>
+          <div class="notes-detail-row" style="grid-column:1/-1"><label class="notes-detail-label">Note:</label><textarea class="notes-detail-textarea" [value]="current.note ?? ''" rows="10" (input)="setField('note', $event)"></textarea></div>
+        </div>
+      </div>
+    }
+  } @else {
+    <div class="notes-list-header"><div class="notes-list-controls"><h2>Notes</h2><select class="notes-symbol-filter" [value]="selectedSymbol" (change)="onSymbolFilter($event)"><option value="">All symbols</option>@for (name of symbolNames; track name) { <option [value]="name">{{ name }}</option> }</select></div><button class="notes-add-btn" (click)="add()">Add Note</button></div>
+    @if (notes.length === 0) { <div class="notes-empty">No notes found.</div> }
+    @else {
+      @for (note of notes; track note.id) {
+        <div class="notes-card" role="button" tabindex="0" (click)="open(note)"><div class="notes-card-summary"><div><strong>Symbol 1:</strong> {{ note.symbol1 ?? '—' }}</div><div><strong>Symbol 2:</strong> {{ note.symbol2 ?? '—' }}</div><div><strong>Account:</strong> {{ note.account }}</div><div><strong>Date:</strong> {{ note.date }}</div><div><strong>Review Result:</strong> {{ note.review_result ?? '—' }}</div></div><div class="notes-card-note"><textarea readonly [value]="note.note ?? ''" rows="6"></textarea></div></div>
+      }
+    }
+  }
+</div>

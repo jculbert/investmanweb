@@ -1,0 +1,33 @@
+<div class="uploads-list">
+  @if (selectedId) {
+    @if (loading) { <div class="loading-msg">Loading upload...</div> }
+    @else if (error) { <div class="error-msg">Error: {{ error }}</div> }
+    @else if (upload) {
+      <div class="uploads-details">
+        <button class="back-btn" (click)="cancelDetails()">← Back</button>
+        <h2>Upload #{{ upload.id }}</h2>
+        @if (saveError) { <div class="error-msg">{{ saveError }}</div> }
+        <div style="margin-bottom:12px"><label style="font-weight:600">ID</label><div>{{ upload.id }}</div></div>
+        <div style="margin-bottom:12px"><label style="font-weight:600">Date</label><div>{{ upload.date }}</div></div>
+        <div style="margin-bottom:12px"><label style="font-weight:600">File</label><div>{{ upload.file_name }}</div></div>
+        <div style="margin-bottom:12px"><label style="font-weight:600"># Transactions</label><div>{{ upload.num_transactions }}</div></div>
+        <div style="margin-bottom:12px"><label style="font-weight:600">Result</label><div>{{ upload.result }}</div></div>
+        <div style="margin-bottom:12px"><label style="font-weight:600">Notes</label><textarea rows="10" [(ngModel)]="notes" style="width:100%"></textarea></div>
+        <div style="margin-bottom:12px"><label style="font-weight:600">Content</label><textarea rows="10" [value]="upload.content || ''" readonly style="width:100%"></textarea></div>
+        <div style="margin-top:12px"><button class="toggle-btn" (click)="save()" [disabled]="!isDirty || saving">{{ saving ? 'Saving...' : 'Save' }}</button><button class="back-btn" (click)="cancelDetails()" style="margin-left:8px">Cancel</button></div>
+      </div>
+    }
+  } @else {
+    <h2>Uploads</h2>
+    <div class="uploads-controls"><button class="add-btn" (click)="fileInput.click()">Add</button><input #fileInput type="file" style="display:none" (change)="onFileSelected($event)" /></div>
+    @if (loading) { <div class="loading-msg">Loading uploads...</div> }
+    @else if (error) { <div class="error-msg">Error: {{ error }}</div> }
+    @else {
+      <table class="uploads-table"><thead><tr><th>ID</th><th>Date</th><th>File</th><th># Txns</th><th>Result</th><th>Details</th></tr></thead><tbody>
+        @for (item of uploads; track item.id) {
+          <tr><td>{{ item.id }}</td><td>{{ item.date }}</td><td>{{ item.file_name }}</td><td>{{ item.num_transactions }}</td><td>{{ item.result }}</td><td><button class="details-link" (click)="openDetails(item.id)">Details</button></td></tr>
+        }
+      </tbody></table>
+    }
+  }
+</div>

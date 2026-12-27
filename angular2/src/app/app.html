@@ -1,0 +1,30 @@
+<div class="app-container">
+  <aside class="app-nav">
+    <div class="nav-title">Investments</div>
+    <nav>
+      <button class="nav-btn" [class.active]="activeTab.key === 'accounts'" (click)="openTab('accounts')">Holdings</button>
+      <button class="nav-btn" [class.active]="activeTab.key === 'symbols'" (click)="openTab('symbols')">Symbols</button>
+      <button class="nav-btn" [class.active]="activeTab.key === 'uploads'" (click)="openTab('uploads')">Uploads</button>
+      <button class="nav-btn" [class.active]="activeTab.key === 'dividends'" (click)="openTab('dividends')">Dividends</button>
+      <button class="nav-btn" [class.active]="activeTab.key === 'notes'" (click)="openTab('notes')">Notes</button>
+    </nav>
+  </aside>
+  <div class="app-main">
+    <header class="app-header"><h1>Investment Manager</h1></header>
+    <div class="tab-bar">
+      @for (tab of tabs; track tab.id) {
+        <div class="tab" [class.active]="tab.id === activeId" (click)="activeId = tab.id">
+          <span class="tab-title">{{ tab.title }}</span>
+          <button class="tab-close" (click)="closeTab(tab.id); $event.stopPropagation()" [attr.aria-label]="'Close ' + tab.title">x</button>
+        </div>
+      }
+    </div>
+    <main>
+      @if (activeTab.key === 'accounts') { <app-holdings /> }
+      @if (activeTab.key === 'symbols') { <app-symbol-list /> }
+      @if (activeTab.key === 'uploads') { <app-uploads /> }
+      @if (activeTab.key === 'dividends') { <app-dividends /> }
+      @if (activeTab.key === 'notes') { <app-notes /> }
+    </main>
+  </div>
+</div>

@@ -1,0 +1,214 @@
+.symbol-list {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.symbol-list h2 {
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.symbol-name {
+  font-weight: 700;
+}
+
+.symbol-desc {
+  color: #555;
+}
+
+.symbol-list.loading, .symbol-list.error {
+  text-align: center;
+  padding: 24px;
+}
+
+/* Back button */
+.back-btn {
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.back-btn:hover {
+  background: #e0e0e0;
+}
+
+/* Details view */
+.symbol-details {
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.symbol-details h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 28px;
+}
+
+.symbol-details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.symbol-details-header h2 {
+  margin-bottom: 0;
+}
+
+.error-msg {
+  background: #ffebee;
+  color: #d32f2f;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.loading-msg {
+  color: #666;
+  padding: 12px 0;
+}
+
+.empty-cell {
+  text-align: center;
+  color: #666;
+  padding: 16px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.detail-input {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.detail-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+.detail-textarea {
+  resize: vertical;
+}
+
+.save-btn {
+  padding: 10px 16px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.save-btn.active {
+  background: #667eea;
+}
+
+.save-btn.disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.save-btn:not(.disabled):hover {
+  background: #764ba2;
+}
+
+.symbol-dividends-title {
+  margin: 8px 0 16px;
+  font-size: 20px;
+}
+
+.symbol-dividends-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.symbol-dividends-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.symbol-dividends-card {
+  flex: 1 1 300px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: #fff;
+}
+
+.symbol-dividends-card h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.symbol-dividends-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.symbol-dividends-table th,
+.symbol-dividends-table td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+
+/* Details link in table */
+.details-link {
+  background: transparent;
+  border: none;
+  color: #0066cc;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  font-size: 14px;
+}
+
+.details-link:hover {
+  color: #0052a3;
+}
+

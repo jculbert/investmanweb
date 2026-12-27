@@ -1,0 +1,14 @@
+[Unit]
+Description=Investman2 Frontend Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/jeff/builds/investmanweb/angular2
+ExecStart=/home/jeff/builds/investmanweb/angular2/run.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+
