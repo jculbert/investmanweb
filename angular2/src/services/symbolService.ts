@@ -1,7 +1,7 @@
 import type { SymbolItem } from '../types/SymbolItem';
 
 // Use a relative path so the dev server can proxy requests and avoid CORS.
-const API_URL = '/api/v1/symbols/';
+const API_URL = '/backend/symbols/';
 
 export async function fetchSymbols(): Promise<SymbolItem[]> {
   try {

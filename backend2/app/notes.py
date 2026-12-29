@@ -12,7 +12,7 @@ from app.main import app, get_table_or_404, coerce_pk, get_single_pk_column, san
 router = APIRouter()
 
 @app.get("/notes/")
-@app.get("/notes/")
+@app.get("/notes")
 def get_notes(
     symbol: str | None = Query(default=None, min_length=1),
     limit: int = Query(default=100, ge=1, le=500),

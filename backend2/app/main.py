@@ -91,6 +91,9 @@ app.include_router(transactions_router)
 from app.notes import router as notes_router
 app.include_router(notes_router)
 
+from app.symbols import router as symbols_router
+app.include_router(symbols_router)
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
