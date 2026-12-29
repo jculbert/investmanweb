@@ -1,125 +1,52 @@
-<div class="account-list">
-  @if (accountsLoading) {
+@if (accountsLoading) {
+  <div class="account-list">
     <div class="loading">Loading accounts...</div>
-  } @else if (accountsError) {
+  </div>
+} @else if (accountsError) {
+  <div class="account-list">
     <div class="error">Error: {{ accountsError }}</div>
-  } @else if (selectedAccount) {
-    @if (viewingTransactions && transactionSymbol) {
-      <button class="back-btn" (click)="closeTransactions()">← Back</button>
-      <div class="holdings-details">
-        <h2>Transactions for {{ transactionSymbol }} — {{ selectedAccount.name }}</h2>
-        @if (transactionsError) { <div class="error-msg">{{ transactionsError }}</div> }
-        @if (editingTransaction) {
-          <div class="symbol-details">
-            <h3>Transaction #{{ editingTransaction.id }}</h3>
-            @if (saveError) { <div class="error-msg">{{ saveError }}</div> }
-            <div class="details-grid">
-              <div class="detail-row"><label>Date</label><input [value]="editingTransaction.date" (input)="setText('date', $event)" /></div>
-              <div class="detail-row"><label>Type</label><input [value]="editingTransaction.type" (input)="setText('type', $event)" /></div>
-              <div class="detail-row"><label>Quantity</label><input type="number" step="any" [value]="editingTransaction.quantity ?? ''" (input)="setNumber('quantity', $event)" /></div>
-              <div class="detail-row"><label>Price</label><input type="number" step="any" [value]="editingTransaction.price ?? ''" (input)="setNumber('price', $event)" /></div>
-              <div class="detail-row"><label>Amount</label><input type="number" step="any" [value]="editingTransaction.amount ?? ''" (input)="setNumber('amount', $event)" /></div>
-              <div class="detail-row"><label>Fee</label><input type="number" step="any" [value]="editingTransaction.fee ?? ''" (input)="setNumber('fee', $event)" /></div>
-              <div class="detail-row"><label>Capital Return</label><input type="number" step="any" [value]="editingTransaction.capital_return ?? ''" (input)="setNumber('capital_return', $event)" /></div>
-              <div class="detail-row"><label>Capital Gain</label><input type="number" step="any" [value]="editingTransaction.capital_gain ?? ''" (input)="setNumber('capital_gain', $event)" /></div>
-              <div class="detail-row"><label>ACB</label><input type="number" step="any" [value]="editingTransaction.acb ?? ''" (input)="setNumber('acb', $event)" /></div>
-              <div class="detail-row"><label>Upload ID</label><input type="number" [value]="editingTransaction.upload_id ?? ''" (input)="setNumber('upload_id', $event)" /></div>
-              <div class="detail-row"><label>Note</label><textarea rows="6" [value]="editingTransaction.note ?? ''" (input)="setText('note', $event)"></textarea></div>
-            </div>
-            <div style="margin-top:12px">
-              <button class="back-btn" (click)="cancelEdit()" [disabled]="saveLoading">Back</button>
-              <button class="toggle-btn" (click)="saveTransaction()" [disabled]="!isDirty || saveLoading" style="margin-left:8px">{{ saveLoading ? 'Saving...' : 'Save' }}</button>
-            </div>
-          </div>
-        } @else {
-          @if (deletingError) { <div class="error-msg">{{ deletingError }}</div> }
-          <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="toggle-btn" (click)="openNew()">Add Transaction</button></div>
-          @if (transactionsLoading) {
-            <div class="loading-msg">Loading transactions...</div>
-          } @else {
-            <table>
-              <thead><tr><th>Date</th><th>Type</th><th>Quantity</th><th>Price</th><th>Amount</th><th>Note</th><th></th><th>Details</th></tr></thead>
-              <tbody>
-                @for (transaction of transactions; track transaction.id) {
-                  <tr>
-                    <td>{{ transaction.date }}</td><td>{{ transaction.type }}</td>
-                    <td>{{ transaction.quantity != null ? transaction.quantity.toFixed(2) : '-' }}</td>
-                    <td>{{ transaction.price != null ? transaction.price.toFixed(2) : '-' }}</td>
-                    <td>{{ transaction.amount != null ? transaction.amount.toFixed(2) : '-' }}</td>
-                    <td class="txn-note">{{ transaction.note || '-' }}</td>
-                    <td><button class="details-link" (click)="deleteTransaction(transaction.id)" [disabled]="deletingId === transaction.id"><strong>X</strong></button></td>
-                    <td><button class="details-link" (click)="openEdit(transaction)"><strong>-&gt;</strong></button></td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          }
-        }
-      </div>
-    } @else {
-      <button class="back-btn" (click)="backFromAccount()">← Back</button>
-      <div class="holdings-details">
-        <div class="holdings-header">
-          <h2>Holdings for {{ selectedAccount.name }}</h2>
-          <button class="toggle-btn" [class.active]="hideZeroAmount" (click)="hideZeroAmount = !hideZeroAmount" [disabled]="holdingsLoading">{{ hideZeroAmount ? 'Hiding' : 'Showing' }} zeros</button>
-        </div>
-        @if (holdingsError) { <div class="error-msg">{{ holdingsError }}</div> }
-        @if (holdingsLoading) {
-          <div class="loading-msg">Loading holdings...</div>
-        } @else {
-          <table>
-            <thead><tr><th>Symbol</th><th>Quantity</th><th>Amount</th><th>US Amount</th><th>Transactions</th></tr></thead>
-            <tbody>
-              @for (holding of filteredHoldings; track holding.symbol.name) {
-                <tr><td class="symbol-name">{{ holding.symbol.name }}</td><td>{{ holding.quantity.toFixed(2) }}</td><td>{{ holding.amount.toFixed(2) }}</td><td>{{ holding.us_amount != null ? holding.us_amount.toFixed(2) : '-' }}</td><td><button class="details-link" (click)="openTransactions(holding.symbol.name)">Transactions</button></td></tr>
-              }
-            </tbody>
-          </table>
-        }
-      </div>
-    }
-  } @else {
-    <div style="display:flex;align-items:center;justify-content:space-between"><h2>Holdings</h2><button class="all-holdings-btn" (click)="loadAllHoldings()">All Holdings</button></div>
-    @if (showAllHoldings) {
-      <div class="holdings-details">
-        <button class="back-btn" (click)="showAllHoldings = false; allHoldings = []">← Back</button>
-        <div class="holdings-header"><h2>All Holdings</h2><button class="toggle-btn" [class.active]="hideZeroAmount" (click)="hideZeroAmount = !hideZeroAmount" [disabled]="allHoldingsLoading">{{ hideZeroAmount ? 'Hiding' : 'Showing' }} zeros</button></div>
-        @if (allHoldingsError) { <div class="error-msg">{{ allHoldingsError }}</div> }
-        @if (allHoldingsLoading) {
-          <div class="loading-msg">Loading all holdings...</div>
-        } @else {
-          <table>
-            <thead><tr><th>Symbol</th><th>Quantity</th><th>Amount</th><th>US Amount</th><th>Accounts</th></tr></thead>
-            <tbody>
-              @for (holding of filteredAllHoldings; track holding.symbol.name) {
-                <tr>
-                  <td class="symbol-name">{{ holding.symbol.name }}</td>
-                  <td>{{ holding.quantity.toFixed(2) }}</td>
-                  <td>{{ holding.amount.toFixed(2) }}</td>
-                  <td>{{ holding.us_amount != null ? holding.us_amount.toFixed(2) : '-' }}</td>
-                  <td>
-                    @for (accountName of holding.accounts; track accountName) {
-                      <button class="account-link" (click)="openAccountFromAll(accountName)">{{ accountName }}</button>
-                    } @empty {
-                      -
-                    }
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        }
-      </div>
-    }
-    @for (owner of ownerNames; track owner) {
-      <div class="owner-group">
-        <h3>{{ owner }}'s Accounts</h3>
-        <table><thead><tr><th>Account Name</th><th>Currency</th><th>Action</th></tr></thead><tbody>
-          @for (account of groupedAccounts[owner]; track account.name) {
-            <tr><td>{{ account.name }}</td><td [class.currency-CA]="account.currency === 'CA'" [class.currency-US]="account.currency === 'US'">{{ account.currency }}</td><td><button class="details-link" (click)="selectAccount(account)">Holdings</button></td></tr>
-          }
-        </tbody></table>
-      </div>
-    }
-  }
-</div>
+  </div>
+} @else if (selectedAccount) {
+  <app-selected-account
+    [selectedAccount]="selectedAccount"
+    [viewingTransactions]="viewingTransactions"
+    [transactionSymbol]="transactionSymbol"
+    [transactionsError]="transactionsError"
+    [editingTransaction]="editingTransaction"
+    [saveError]="saveError"
+    [deletingError]="deletingError"
+    [transactionsLoading]="transactionsLoading"
+    [transactions]="transactions"
+    [saveLoading]="saveLoading"
+    [isDirty]="isDirty"
+    [deletingId]="deletingId"
+    [holdingsError]="holdingsError"
+    [holdingsLoading]="holdingsLoading"
+    [filteredHoldings]="filteredHoldings"
+    [(hideZeroAmount)]="hideZeroAmount"
+    (closeTransactions)="closeTransactions()"
+    (setText)="setText($event.field, $event.event)"
+    (setNumber)="setNumber($event.field, $event.event)"
+    (cancelEdit)="cancelEdit()"
+    (saveTransaction)="saveTransaction()"
+    (openNew)="openNew()"
+    (deleteTransaction)="deleteTransaction($event)"
+    (openEdit)="openEdit($event)"
+    (backFromAccount)="backFromAccount()"
+    (openTransactions)="openTransactions($event)"
+  />
+} @else {
+  <app-accounts-overview
+    [groupedAccounts]="groupedAccounts"
+    [ownerNames]="ownerNames"
+    [showAllHoldings]="showAllHoldings"
+    [allHoldingsLoading]="allHoldingsLoading"
+    [allHoldingsError]="allHoldingsError"
+    [filteredAllHoldings]="filteredAllHoldings"
+    [(hideZeroAmount)]="hideZeroAmount"
+    (loadAllHoldings)="loadAllHoldings()"
+    (closeAllHoldings)="showAllHoldings = false; allHoldings = []"
+    (openAccountFromAll)="openAccountFromAll($event)"
+    (selectAccount)="selectAccount($event)"
+  />
+}

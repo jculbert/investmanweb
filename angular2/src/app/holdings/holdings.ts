@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AccountsOverview } from './accounts-overview';
+import { SelectedAccount } from './selected-account';
 import { Account } from '../../types/Account';
 import { HoldingItem } from '../../types/HoldingItem';
 import { TransactionItem } from '../../types/TransactionItem';
@@ -10,7 +12,7 @@ import { fetchTransactionsByAccountAndSymbol, updateTransaction, createTransacti
 @Component({
   selector: 'app-holdings',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, AccountsOverview, SelectedAccount],
   templateUrl: './holdings.html',
   styleUrl: './holdings.css',
 })

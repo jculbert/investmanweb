@@ -1,0 +1,44 @@
+<div class="account-list">
+  <div style="display:flex;align-items:center;justify-content:space-between"><h2>Accounts</h2><button class="all-holdings-btn" (click)="loadAllHoldings.emit()">All Holdings</button></div>
+  @if (showAllHoldings) {
+    <div class="holdings-details">
+      <button class="back-btn" (click)="closeAllHoldings.emit()">← Back</button>
+      <div class="holdings-header"><h2>All Holdings</h2><button class="toggle-btn" [class.active]="hideZeroAmount" (click)="hideZeroAmountChange.emit(!hideZeroAmount)" [disabled]="allHoldingsLoading">{{ hideZeroAmount ? 'Hiding' : 'Showing' }} zeros</button></div>
+      @if (allHoldingsError) { <div class="error-msg">{{ allHoldingsError }}</div> }
+      @if (allHoldingsLoading) {
+        <div class="loading-msg">Loading all holdings...</div>
+      } @else {
+        <table>
+          <thead><tr><th>Symbol</th><th>Quantity</th><th>Amount</th><th>US Amount</th><th>Accounts</th></tr></thead>
+          <tbody>
+            @for (holding of filteredAllHoldings; track holding.symbol.name) {
+              <tr>
+                <td class="symbol-name">{{ holding.symbol.name }}</td>
+                <td>{{ holding.quantity.toFixed(2) }}</td>
+                <td>{{ holding.amount.toFixed(2) }}</td>
+                <td>{{ holding.us_amount != null ? holding.us_amount.toFixed(2) : '-' }}</td>
+                <td>
+                  @for (accountName of holding.accounts; track accountName) {
+                    <button class="account-link" (click)="openAccountFromAll.emit(accountName)">{{ accountName }}</button>
+                  } @empty {
+                    -
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  }
+  @for (owner of ownerNames; track owner) {
+    <div class="owner-group">
+      <h3>{{ owner }}'s Accounts</h3>
+      <table><thead><tr><th>Account Name</th><th>Currency</th><th>Action</th></tr></thead><tbody>
+        @for (account of groupedAccounts[owner]; track account.name) {
+          <tr><td>{{ account.name }}</td><td [class.currency-CA]="account.currency === 'CA'" [class.currency-US]="account.currency === 'US'">{{ account.currency }}</td><td><button class="details-link" (click)="selectAccount.emit(account)">Holdings</button></td></tr>
+        }
+      </tbody></table>
+    </div>
+  }
+</div>
