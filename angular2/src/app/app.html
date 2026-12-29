@@ -20,11 +20,17 @@
       }
     </div>
     <main>
-      @if (activeTab.key === 'accounts') { <app-holdings /> }
-      @if (activeTab.key === 'symbols') { <app-symbol-list /> }
-      @if (activeTab.key === 'uploads') { <app-uploads /> }
-      @if (activeTab.key === 'dividends') { <app-dividends /> }
-      @if (activeTab.key === 'notes') { <app-notes /> }
+      @for (tab of tabs; track tab.id) {
+        <div [hidden]="tab.id !== activeId">
+          @switch (tab.key) {
+            @case ('accounts') { <app-holdings /> }
+            @case ('symbols') { <app-symbol-list /> }
+            @case ('uploads') { <app-uploads /> }
+            @case ('dividends') { <app-dividends /> }
+            @case ('notes') { <app-notes /> }
+          }
+        </div>
+      }
     </main>
   </div>
 </div>
